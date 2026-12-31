@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>停電した部屋で、手探りだけでコンセントにプラグを挿すロボット</title>
+<style>
+@page { size: A4; margin: 15mm 16mm 16mm; }
+:root { --ink:#191919; --sub:#5f5f5f; --line:#dcdcdc; --soft:#f5f6f8; --blue:#1b64be; }
+* { box-sizing: border-box; }
+body { margin:0; font: 9.6pt/1.72 "BIZ UDPGothic","Noto Sans CJK JP",sans-serif; color:var(--ink); }
+h1 { font-size: 19pt; line-height:1.35; margin:0 0 2mm; }
+h2 { font-size: 13pt; margin: 7mm 0 2mm; padding-bottom:1mm; border-bottom:1.2pt solid var(--ink); break-after:avoid; }
+h3 { font-size: 10.6pt; margin: 4.2mm 0 1mm; break-after:avoid; }
+p { margin: 0 0 2mm; }
+.meta { color:var(--sub); font-size:9pt; margin-bottom:4mm; }
+.lead { font-size:10.4pt; }
+figure { margin: 3mm 0 3.5mm; break-inside:avoid; }
+figure img { width:100%; display:block; }
+figcaption { color:var(--sub); font-size:8.5pt; line-height:1.55; margin-top:1.5mm; }
+table { border-collapse:collapse; width:100%; margin:2mm 0 3.5mm; font-size:9pt; line-height:1.55; }
+tr, table.num, table.keep { break-inside:avoid; }
+th,td { text-align:left; vertical-align:top; padding:1.3mm 2.2mm; border-bottom:.6pt solid var(--line); }
+thead th { border-bottom:1pt solid var(--ink); font-weight:bold; }
+td.n, th.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+tr.hi td { background:#eaf2fd; font-weight:bold; }
+table.num { font-size:8.7pt; } table.num td:first-child { white-space:nowrap; } table.num th, table.num td { padding-left:1.4mm; padding-right:1.4mm; }
+.kpi { display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; margin:3mm 0 4mm; }
+.kpi div { background:var(--soft); padding:3mm 4mm; border-radius:2mm; }
+.kpi b { display:block; font-size:19pt; line-height:1.25; }
+.kpi span { font-size:8.8pt; color:var(--sub); }
+.eq { background:var(--soft); padding:2mm 4mm; margin:2mm 0 3mm; font-family:"Cambria Math",Cambria,serif; font-size:10.6pt; line-height:1.75; border-radius:1.5mm; break-inside:avoid; }
+.eq i { font:italic 1em Cambria,serif; } .eq small { font-family:"BIZ UDPGothic",sans-serif; font-size:8.4pt; color:var(--sub); }
+.two { display:grid; grid-template-columns: 1fr 74mm; gap:6mm; align-items:start; }
+.two figure { margin-top:0; }
+ol,ul { margin:0 0 2.5mm; padding-left:5.5mm; } li { margin-bottom:.8mm; }
+.ref { font-size:8.6pt; line-height:1.6; }
+</style></head><body>
+
+<h1>停電した部屋で、手探りだけで<br>コンセントにプラグを挿すロボット</h1>
+<div class="meta">Physical AI 応用2 最終課題レポート ／ omnicampus: {{account}}<br>コード: {{repo}} ／ 動画: {{video}}</div>
+
+<p class="lead">停電で真っ暗な部屋です。ロボットアームがプラグの先で壁をなぞり、<b>手ごたえだけ</b>で非常用電源のコンセントを探し当てて挿します。挿さるとランプが点き、部屋が明るくなります。カメラは使いません。</p>
+<figure><img src="{{fig}}/room.png"></figure>
+<ul>
+<li><b>難しさ:</b> コンセントの位置は上下左右に最大 ±12 mm ずれていて、どこにあるか分かりません。一方、穴と刃のすき間は片側 0.4 mm しかありません。</li>
+<li><b>方法:</b> 触った感触を記憶し、「穴がありそうな場所の地図」を思い描きながら動く AI を、強化学習で育てました。</li>
+<li><b>工夫:</b> プラグを傾けて角でなぞる、穴の場所を地図として思い描く、難しさを自動で上げる、の 3 つです。どれか 1 つを外して学習し直すと、10 秒以内に挿せた割合はそれぞれ {{no_tilt_12}}%、{{no_belief_12}}%、{{no_curr_12}}% に下がりました (5.2 節)。</li>
+<li><b>結果:</b> 物理シミュレーションで {{n12}} 回試し、10 秒以内に {{s12}}% 成功しました。</li>
+<li><b>動画:</b> 学習した AI を 10 回続けて動かした、実行画面の録画です (等速、途中のカットなし)。左上がプログラムの表示、左下が手元の拡大、右が部屋全体です。拡大の画面は人が見るためのもので、AI には渡していません。AI が動かすのは壁の手前から探して挿すまでで、近づく動きと抜いて離れる動きは、あらかじめ決めてあります。</li>
+</ul>
+<div class="kpi">
+<div><b>{{s12}}%</b><span>10 秒以内に挿せた割合<br>(穴のずれ ±12 mm、{{n12}} 回)</span></div>
+<div><b>{{t12}} 秒</b><span>挿すまでの時間 (中央値)<br>AI なしのらせん探索: {{t_spiral}} 秒</span></div>
+<div><b>{{f12}} N</b><span>接触力の最大値 (中央値)<br>AI なしのらせん探索: {{f_spiral}} N</span></div>
+</div>
+
+<h2>1. 目的</h2>
+<p>人は暗闇でも、プラグの先で壁をなぞってコンセントを見つけられます。一方、カメラに頼るロボットは、停電・煙・逆光・手元の隠れがあると作業が止まります。最後の数 mm が自分の手で隠れて見えないことは、コネクタの組立のような普段の作業でも起こります。そこで「見えなくても、触って探せる」ことを目標にしました。</p>
+<p>穴に棒を差し込む課題 (Peg-in-Hole) は古くから研究されています。本作品では、位置のずれをすき間の約 30 倍まで広げて「挿す」だけでなく「探す」課題にし、AI が考えている穴の場所を地図として見えるようにしました。</p>
+
+<h2>2. 課題の設定</h2>
+<table class="keep">
+<tr><th style="width:31mm">ロボット</th><td>7 軸アーム Franka Panda (MuJoCo Menagerie のモデル)。プラグは手先に固定し、関節トルクで動かす</td></tr>
+<tr><th>分かること</th><td>関節の角度、手首の 6 軸の力 (雑音と零点のずれを加える)、「コンセントはだいたいこの辺」という位置</td></tr>
+<tr><th>分からないこと</th><td>穴の本当の位置と傾き、壁までの正確な距離、摩擦</td></tr>
+<tr><th>プラグと穴</th><td>家庭用の 2 本刃と同じ寸法 (刃 1.5 × 6.3 × 17 mm、間隔 12.7 mm)。すき間は両側の合計で厚さ方向 0.8 mm、幅方向 1.0 mm</td></tr>
+<tr><th>毎回変えるもの</th><td>穴の位置 (縦・横に ±12 mm)、壁までの距離 (±3 mm)、壁の傾き (±1.5 度)、コンセントのひねり (±3 度)、摩擦係数 (0.15〜0.45)、アームの構え (64 通り)</td></tr>
+<tr><th>成功の条件</th><td>10 秒以内に、長さ 17 mm の刃が 15.5 mm 以上入ること</td></tr>
+</table>
+
+<h2>3. 方法</h2>
+<h3>3.1 全体の流れ</h3>
+<figure>{{diagram}}<figcaption>図 1 処理の流れ。AI は 1 秒に 20 回動きを決め、制御が 1 秒に 500 回それを関節トルクに直す。</figcaption></figure>
+
+<h3>3.2 力とインピーダンスの制御</h3>
+<p>壁に触れたまま動くには、位置だけの制御では力が大きくなりすぎます。そこで、向きごとに役割を分けました。</p>
+<div class="eq"><i>τ</i> = <i>J<sub>p</sub></i><sup>T</sup><i>F</i> + <i>J<sub>r</sub></i><sup>T</sup><i>T</i> + <i>h</i>(<i>q</i>, <i>q̇</i>) + <i>τ</i><sub>posture</sub><br>
+<i>F<sub>x</sub></i> = <i>f</i><sub>push</sub> − <i>d<sub>n</sub> v<sub>x</sub></i> <small>挿す向き: 押す力を指令する (力制御)</small><br>
+<i>F<sub>yz</sub></i> = <i>k</i> (<i>p</i><sub>des</sub> − <i>p</i>)<sub>yz</sub> − <i>d v<sub>yz</sub></i> <small>壁に沿う向き: ばねで引く (インピーダンス制御、<i>k</i> = 1200 N/m)</small><br>
+<i>T</i> = <i>k<sub>r</sub> e<sub>R</sub></i> − <i>d<sub>r</sub> ω</i> <small>姿勢: 弱いばねで支え、穴の縁に当たると自然に倣う</small></div>
+<p>目標の位置は、刃先より 5 mm までしか先へ行けないようにしました。横に引っかかっても、ばねの力は 1200 N/m × 5 mm = 6 N で頭打ちになり、無理な力がかかりません。</p>
+
+<h3>3.3 AI の中身</h3>
+<ul>
+<li><b>入力 (31 個):</b> 手先の位置と速度、手首の力 6 成分 (直前の判断の間の前半と後半)、姿勢、直前の動き、経過時間</li>
+<li><b>記憶:</b> GRU (192 個)。「さっき右をなぞったが、何もなかった」といった履歴をためる</li>
+<li><b>推定マップ:</b> 縦横 ±15 mm を 25 × 25 マスに分け、穴がある確率を出す</li>
+<li><b>出力 (5 個):</b> なぞる速さ (縦・横)、押す力、ひねり、傾き</li>
+</ul>
+
+<h3>3.4 学習のさせ方</h3>
+<p>強化学習 (PPO) で動きを学ぶのと同時に、自分で集めた手探りの記録と正解の位置から、推定マップを教師あり学習で育てます。推定が良くなると探り方が良くなり、探り方が良くなると推定に役立つ記録が集まります。正解の位置を見られるのは学習時の採点役 (critic) と推定の答え合わせだけで、動きを決める側には一切渡しません。</p>
+<div class="eq">報酬 = (<i>φ</i><sub>次</sub> − <i>φ</i><sub>今</sub>) − 0.02 − 0.02·max(0, <i>F</i><sub>peak</sub> − 15 N) − 0.002·‖Δ<i>a</i>‖² + 5·[成功] − 2·[範囲外]<br>
+<i>φ</i> = −(穴までのずれ) / 10 mm + 4·(挿さった深さ) / 17 mm</div>
+<p>つまり「穴に近づき、深く挿さるほど加点。時間がかかる、強くぶつける、急に動きを変えると減点」です。学習は Google Colab の GPU (T4) で {{train_min}} 分、{{train_steps}} 万回の判断を行いました。実際のロボット 1 台なら約 {{train_days}} 日かかる量です。</p>
+
+<h2>4. 工夫した点</h2>
+<h3>4.1 プラグを傾け、刃の「角」でなぞる</h3>
+<div class="two"><div>
+<p>最初はプラグをまっすぐ当てて横に滑らせていましたが、高さが 1 mm 合わないだけで、刃は穴の上を素通りしました。これでは、近くをなぞっても穴を見逃してしまいます。</p>
+<p>人が暗闇で挿すときは、プラグを斜めにして角で探ります。そこで傾きを変えて刃を滑らせる実験をしたところ、引っかかる高さの幅が {{tilt0}} mm から最大 {{tiltmax}} mm に広がりました (図 2)。角だけが先に穴へ落ちるためです。</p>
+<p>この結果から、AI が選べる動きに「傾ける」を加えました。いつ、どれだけ傾けるかは教えていません。学習後の AI は、始めるとすぐに傾きの指令を上限の 15 度まで上げました。手首が柔らかいので、壁に触れている間の実際の傾きは {{touch_tilt}} 度ほどになります (中央値)。図 2 で幅が最大に近い範囲です。</p>
+</div><figure><img src="{{fig}}/tilt.png"><figcaption>図 2 刃を横に滑らせたとき、穴に引っかかる高さの幅 (高さを 1 mm ずつ変えて測定)</figcaption></figure></div>
+<p>傾けたままでは、刃は穴に入りません。AI は、角が穴に掛かると {{back_time}} 秒ほどで指令を 0 度付近まで戻し、まっすぐにしながら押し込みました (図 3 の 4)。これも教えていない動きです。学習後の AI に「傾きを戻すこと」だけを禁じてみると、{{keep_n}} 回試して 1 回も挿せませんでした。禁じなければ、同じ {{keep_n}} 通りの条件で {{norm_ok}} 回挿せます。なぞるときは傾け、挿すときは戻すという使い分けを、自分で身につけていました。</p>
+
+<h3>4.2 考えていることが見える AI</h3>
+<p>記憶だけに頼る AI は、なぜその動きをしたのか外から分かりません。そこで推定マップをネットワークの途中に置き、その要約 (平均・広がり・最も有力な場所) を動きの判断に使わせました。何もない場所をなぞると、そこの確率が下がって暗くなり、引っかかった瞬間に狭い場所へ集まります。</p>
+<p>地図を見て初めて分かったこともあります。片方の刃だけが穴に掛かると、明るい点が 2 か所に分かれるのです (図 3 の 2)。「いまの場所が正解」と「片方の刃だけが隣の穴に掛かっていて、正解は刃 1 組ぶん横」という 2 つの可能性にあたります。記録した {{two_all}} 回のうち {{two_n}} 回でこの状態になり、2 点の横の間隔は中央値 {{two_gap}} mm で、刃の間隔 12.7 mm とほぼ同じでした。刃の間隔も、この考え方も教えていません。図 3 の例では、押しても入らないことから隣の方が有力だと見直し、壁からいったん離れて隣へ移っています。{{two_n}} 回はすべて成功しました。</p>
+<figure><img src="{{fig}}/story.png"><figcaption>図 3 学習後の AI の探り方 (記録した試行の 1 つ)。上 2 段: プレートを透かした断面。白い線が穴。下段: AI の推定マップ。明るいほど「穴の中心はここだ」と考えている。白い枠と十字が本当の穴で、AI には見えない。水色は刃先の通り道、細い枠は穴の中心がありうる範囲 (±12 mm)。</figcaption></figure>
+<h3>4.3 やさしく触らせる</h3>
+<p>コンセントを傷めないように、15 N を超える力を減点しました。制御の側でも、横の力に上限を設けています (3.2 節)。</p>
+<h3>4.4 難しさを自動で上げる</h3>
+<p>易しい問題から始め、上達に合わせて難しくします。穴のずれを ±3 mm から始め、成功率が 80% を超えたら 0.5 mm 広げ、50% を下回ったら戻します。判定は、いまの難しさで十分な回数を試してから行います (理由は 6 章)。{{curriculum}}</p>
+<figure><img src="{{fig}}/learning.png"><figcaption>図 4 学習の様子。約 {{reach12}} 万回で、出題する穴のずれが ±12 mm に達した。推定の誤差は、出題が ±12 mm になった直後にいったん増え、その後に下がっている。始めの約 5 秒ぶんは、時間切れがまだ起こらず成績を正しく測れないので描いていない。</figcaption></figure>
+<h3>4.5 物理まで GPU で動かし、CPU と答え合わせをする</h3>
+<p>MuJoCo Warp を使い、4,096 台を同時に動かしました。速い代わりに物理がずれていては意味がないので、39 通りの条件で同じ動きをさせ、穴に引っかかるかどうかがすべて一致し、刃先の位置の差が最大 0.001 mm であることを先に確かめました。</p>
+
+<h2>5. 結果</h2>
+<h3>5.1 ほかの方式との比較</h3>
+<p>同じ条件で、4 つの方式を比べました。らせん探索は、産業用ロボットでよく使われる、壁に押し当てたままらせん状になぞる方法です。「傾けてなぞる」は、4.1 節の実験をもとに人が手順を決めた動き、「なぞる + 推定 AI」は、それに推定マップだけを学習で加えたものです。</p>
+<figure><img src="{{fig}}/success.png"><figcaption>図 5 時間とともに増える成功の割合 (各 {{ncmp}} 回、30 秒まで)。横軸は 20 秒までを示す。</figcaption></figure>
+<figure><img src="{{fig}}/summary.png"><figcaption>図 6 穴のずれ ±12 mm での比較 (図 5 と同じ実験)。時間は 30 秒以内に挿せた回の中央値。接触力は、成功と判定するまで (失敗した回は 30 秒まで) の最大値を求め、全部の回の中央値をとった。</figcaption></figure>
+{{result_text}}
+
+<h3>5.2 どの工夫が効いたか</h3>
+<p>工夫を 1 つずつ外し、同じ量だけ学習し直して、10 秒以内に挿せた割合を比べました (学習は 1 回ずつ、評価は各 4,096 回)。5.1 節とは別に測ったので、提案の値は少し違います。</p>
+{{ablation}}
+
+<h3>5.3 学習していない条件での強さ</h3>
+<figure><img src="{{fig}}/robust.png"><figcaption>図 7 条件を 1 つずつ変えたときの成功率 (穴のずれ ±12 mm、10 秒以内、各 {{ncmp}} 回)。灰色は学習時の範囲。線のまわりの淡い帯は 95% 信頼区間。「コンセントの傾き」は、上下・左右とも ±その角度の範囲で毎回ランダムに変えた。</figcaption></figure>
+{{robust_text}}
+
+<h2>6. 試行錯誤と、そこから分かったこと</h2>
+<table><thead><tr><th style="width:43mm">起きたこと</th><th>原因</th><th style="width:58mm">対処</th></tr></thead>
+<tr><td>まっすぐ滑らせると、穴の上を素通りする</td><td>刃の先が平らなので、高さが合わないと落ちない。触っても「何も起きない」ことが多く、AI が学べる手がかりが少ない</td><td>傾ける動きを加えた。動きの選び方が、得られる情報の量を決めると分かった</td></tr>
+<tr><td>学習の途中で、成功率が 27% まで落ちた</td><td>易しい課題の成功率を見て、難しさを上げ続けていた</td><td>いまの難しさで試した回だけを数え、十分たまってから判定するようにした</td></tr>
+<tr><td>壁に触れた瞬間に 50 N を超える</td><td>時間の短さを優先し、勢いよく当てていた</td><td>強い力への減点を増やした。挿さるまでの最大値の中央値が {{f12}} N まで下がった</td></tr>
+<tr><td>学習済みモデルを失った</td><td>PC がスリープして Colab との接続が切れ、保存前に実行環境ごと消えた</td><td>途中の結果を 1 分ごとにまとめて取り出せるようにし、もう一度学習した。おかげで、2 回の学習の差も測れた (7 章)</td></tr>
+<tr><td>GPU 版だけエラーで動かない</td><td>PyTorch と Warp が、GPU の別々の処理列を使っていた</td><td>同じ処理列を共有させた</td></tr>
+</table>
+
+<h2>7. 考察と今後</h2>
+{{discussion}}
+<ul>
+<li><b>実機では未確認です。</b> シミュレーションだけの結果です。実際のコンセントは奥の金具が刃をはさむので、もっと強い押し込みが必要です。</li>
+<li><b>プラグは手に固定しています。</b> 実際には、握ったプラグが手の中でずれたり傾いたりします。</li>
+<li><b>奥に突き当たる力が残っています。</b> 接触力は、成功と判定するまで (刃が 15.5 mm 入るまで) の値です。そのあと持ち手がプレートに当たる瞬間には、記録した {{seat_n}} 回で {{seat_min}}〜{{seat_max}} N の力が出ました。判定のあとは学習の対象にしていないためで、最後にそっと止める動きまで学習に含めるのが次の課題です。</li>
+<li><b>学習した範囲の外の成績は、学習のたびに変わります。</b> 同じ設定で 2 回学習したところ、範囲の中の差は 0.5 ポイント以内でしたが、摩擦 0.8 では 31.0% と 39.6% のように、最大で約 9 ポイント違いました。</li>
+</ul>
+<p>次は、握ったプラグのずれと金具のばねを加えて学習し直し、実機のアームで試したいと考えています。引き出しの奥のコネクタや、煙の中のバルブなど、「見えないけれど触れる」作業へ広げられるはずです。</p>
+
+<h2>8. 使ったもの</h2>
+<p>物理シミュレーション: MuJoCo 4.2.0、MuJoCo Warp 4.2.0 ／ 学習: PyTorch、Google Colab (T4) ／ ロボットのモデル: MuJoCo Menagerie の Franka Emika Panda (Apache License 2.0)。課題・制御・学習・動画のコードは、本作品のために新しく書きました。</p>
+<p><b>生成 AI の利用:</b> {{genai}}</p>
+<h3>参考文献</h3>
+<ol class="ref">
+<li>T. Inoue ほか, “Deep Reinforcement Learning for High Precision Assembly Tasks”, arXiv:1708.04033, 2017. (再帰型ネットワークと強化学習による精密なはめ合い)</li>
+<li>C. Wang ほか, “POMDP-Guided Active Force-Based Search for Robotic Insertion”, arXiv:2404.03943, 2024. (接触の情報を能動的に使う探索)</li>
+<li>M. Noseworthy ほか, “FORGE: Force-Guided Exploration for Robust Contact-Rich Manipulation under Uncertainty”, arXiv:2408.04587, 2024. (力の上限を意識した、位置が不確かな組立)</li>
+<li>A. Bronars ほか, “Blind Precise Assembly: Proprioceptive Sim-to-Real Peg-in-Hole for Diverse Parts”, arXiv:2610.23849, 2026. (関節の感覚だけで行う精密な組立)</li>
+</ol>
+</body></html>

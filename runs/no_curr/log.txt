@@ -1,0 +1,6 @@
+# python train.py --sim warp --envs 4096 --iters 600 --eval 4096 --offset-start 0.012 --out runs/no_curr
+# Colab の画面に出た最後の部分を書き写したもの (途中の行は省略)
+it=600 steps=78643200 min=61.18 succ=0.0 t_ok=nan offset=12.0 peak=0.1 est_err=9.16 bad=0.0 rew=-0.0204 std=0.097 lr=0.001 fps=37756 upd=1.83 pi=0.0046 v=0.006 bel=6.0395 kl=0.0108
+eval offset ±4 mm: {"n": 4096, "success": 0.0, "time_median": null, "time_p90": null, "peak_median": 0.07, "peak_p95": 0.07, "bad": 0.0}
+eval offset ±8 mm: {"n": 4096, "success": 0.0, "time_median": null, "time_p90": null, "peak_median": 0.07, "peak_p95": 0.07, "bad": 0.0}
+eval offset ±12 mm: {"n": 4096, "success": 0.0, "time_median": null, "time_p90": null, "peak_median": 0.07, "peak_p95": 0.07, "bad": 0.0}

@@ -1,0 +1,4 @@
+このフォルダは MuJoCo Menagerie の Franka Emika Panda モデルの一部です。
+出典: https://github.com/google-deepmind/mujoco_menagerie (franka_emika_panda, commit 0b8773ab17a2472e819ac366cd9f73d4df352435)
+ライセンス: Apache License 2.0 (LICENSE を参照)
+変更点: 使わないファイル (衝突判定用メッシュ、指なし版など) を省いた。残したファイルの中身は変更していない。

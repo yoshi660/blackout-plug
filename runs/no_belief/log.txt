@@ -1,0 +1,7 @@
+# python train.py --sim warp --envs 4096 --iters 600 --eval 4096 --no-belief --out runs/no_belief
+# Colab の画面に出た行のうち、出題が初めて ±12 mm になった行と、最後の部分を書き写したもの (ほかの行と、各行の終わりの項目は省略)
+it=310 steps=40632320 min=19.2 succ=0.791 t_ok=3.78 offset=12.0 peak=29.1 est_err=8.72 bad=0.0
+it=600 steps=78643200 min=32.91 succ=0.851 t_ok=3.81 offset=12.0 peak=25.6 est_err=9.17 bad=0.0 rew=0.0613 std=0.239 lr=0.00044 fps=59608 upd=0.79 pi=0.0022
+eval offset ±4 mm: {"n": 4096, "success": 0.9358, "time_median": 1.7, "time_p90": 2.6, "peak_median": 21.89, "peak_p95": 46.05, "bad": 0.0}
+eval offset ±8 mm: {"n": 4096, "success": 0.9077, "time_median": 2.4, "time_p90": 4.95, "peak_median": 21.52, "peak_p95": 42.24, "bad": 0.0}
+eval offset ±12 mm: {"n": 4096, "success": 0.8899, "time_median": 3.65, "time_p90": 5.73, "peak_median": 21.68, "peak_p95": 39.39, "bad": 0.0}

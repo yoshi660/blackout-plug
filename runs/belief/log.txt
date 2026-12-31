@@ -1,0 +1,73 @@
+Warp 1.20.1 initialized:
+   CUDA Toolkit 13.4, Driver 13.0
+   Devices:
+     "cpu"      : "x86_64"
+     "cuda:0"   : "Tesla T4" (15 GiB, sm_75, mempool enabled)
+   Kernel cache:
+     /root/.cache/warp/1.20.1
+Module _kinematics_lanes__locals__kernel_659c2c26 c03f657 load on device 'cuda:0' took 0.81 ms  (cached)
+Module _compute_body_inertial_frames__locals__kernel_e227e5a3 e227e5a load on device 'cuda:0' took 0.67 ms  (cached)
+Module _geom_local_to_global__locals__kernel_fbe194f7 fbe194f load on device 'cuda:0' took 0.72 ms  (cached)
+Module _site_local_to_global__locals__kernel_2405c031 2405c03 load on device 'cuda:0' took 0.63 ms  (cached)
+Module _subtree_com__locals__kernel_1ce1ebbb 1ce1ebb load on device 'cuda:0' took 0.66 ms  (cached)
+Module mujoco_warp._src.smooth 7e515e8 load on device 'cuda:0' took 1.27 ms  (cached)
+Module _cinert__locals__kernel_59466fe5 59466fe load on device 'cuda:0' took 0.58 ms  (cached)
+Module _cdof__locals__kernel_908a8f9f 908a8f9 load on device 'cuda:0' took 0.56 ms  (cached)
+Module _nxn_broadphase__locals__kernel_52061b42 52061b4 load on device 'cuda:0' took 0.61 ms  (cached)
+Module _nxn_broadphase__locals__kernel_52061b42 57fd0d7 load on device 'cuda:0' took 0.63 ms  (cached)
+Module _primitive_narrowphase__locals__primitive_narrowphase_a6bdd600 a6bdd60 load on device 'cuda:0' took 0.84 ms  (cached)
+Module mujoco_warp._src.constraint dada579 load on device 'cuda:0' took 0.69 ms  (cached)
+Module _friction_dof__locals__kernel_187df13d 187df13 load on device 'cuda:0' took 1.00 ms  (cached)
+Module _limit_slide_hinge__locals__kernel_4c26247e 4c26247 load on device 'cuda:0' took 0.61 ms  (cached)
+Module _efc_contact_init__locals__kernel_79821388 7982138 load on device 'cuda:0' took 0.65 ms  (cached)
+Module _efc_contact_jac_dense__locals__kernel_f3e7d3ee 3bd6068 load on device 'cuda:0' took 0.79 ms  (cached)
+Module _efc_contact_update__locals__kernel_826cee60 826cee6 load on device 'cuda:0' took 0.62 ms  (cached)
+Module _check_overflow_builder__locals___check_overflow_a68a87f7 a68a87f load on device 'cuda:0' took 0.60 ms  (cached)
+Module _crb_subtree__locals__kernel_bd9af3f7 bd9af3f load on device 'cuda:0' took 0.60 ms  (cached)
+Module _M__locals__kernel_b01af9d8 b01af9d load on device 'cuda:0' took 0.63 ms  (cached)
+Module _transmission__locals__kernel_58867b04 58867b0 load on device 'cuda:0' took 0.60 ms  (cached)
+Module mujoco_warp._src.forward 5f79e1a load on device 'cuda:0' took 0.78 ms  (cached)
+Module _comvel_branch__locals__kernel_dbaeadb0 14c5e24 load on device 'cuda:0' took 0.56 ms  (cached)
+Module mujoco_warp._src.passive 326255d load on device 'cuda:0' took 0.87 ms  (cached)
+Module _qfrc_passive_kernel__locals__kernel_06c2416f 06c2416 load on device 'cuda:0' took 0.64 ms  (cached)
+Module _cacc_branch__locals__kernel_5447e3f6 4833e44 load on device 'cuda:0' took 0.60 ms  (cached)
+Module _cfrc__locals__kernel_cd7611a5 cd7611a load on device 'cuda:0' took 0.64 ms  (cached)
+Module _cfrc_subtree__locals__kernel_c8fa68d9 c8fa68d load on device 'cuda:0' took 0.86 ms  (cached)
+Module _qfrc_bias__locals__kernel_f57e6d3e f57e6d3 load on device 'cuda:0' took 0.76 ms  (cached)
+Module _actuator_force__locals__kernel_3d8220c5 3d8220c load on device 'cuda:0' took 0.60 ms  (cached)
+Module _qfrc_actuator__locals__kernel_0a9ef450 0a9ef45 load on device 'cuda:0' took 0.68 ms  (cached)
+Module _qfrc_actuator_gravcomp_limits__locals__kernel_1bf6033f 1bf6033 load on device 'cuda:0' took 0.58 ms  (cached)
+Module _qfrc_smooth__locals__kernel_a0589e4a a0589e4 load on device 'cuda:0' took 0.58 ms  (cached)
+Module _apply_ft_scatter__locals__kernel_a081cbb9 a081cbb load on device 'cuda:0' took 0.60 ms  (cached)
+Module _tile_cholesky_factorize_solve_block__locals__kernel_9290d84b d4663a2 load on device 'cuda:0' took 1.17 ms  (cached)
+Module _solve_megakernel_onchip__locals__kernel_a52319f5 a52319f load on device 'cuda:0' took 0.93 ms  (cached)
+Module _cfrc_ext_contact__locals__kernel_2c7c7cae 2c7c7ca load on device 'cuda:0' took 0.68 ms  (cached)
+Module mujoco_warp._src.sensor f9b6153 load on device 'cuda:0' took 1.09 ms  (cached)
+Module _qderiv_actuator_passive_vel__locals__kernel_7309162f 7309162 load on device 'cuda:0' took 0.67 ms  (cached)
+Module _qderiv_actuator_passive_actuation_sparse__locals__kernel_3c70d69c 3c70d69 load on device 'cuda:0' took 0.60 ms  (cached)
+Module _qderiv_actuator_passive__locals__kernel_fd4ba428 fd4ba42 load on device 'cuda:0' took 0.66 ms  (cached)
+Module _next_velocity__locals__kernel_3ad61560 3ad6156 load on device 'cuda:0' took 0.66 ms  (cached)
+Module _next_position__locals__kernel_c4c85b25 c4c85b2 load on device 'cuda:0' took 0.60 ms  (cached)
+it=1 steps=131072 min=0.04 succ=nan time=nan bel=6.2889
+it=2 steps=262144 min=0.09 succ=nan time=nan bel=6.0841
+it=10 steps=1310720 min=0.45 succ=0.0 time=10.0 bel=5.1981
+it=20 steps=2621440 min=0.91 succ=1.0 time=4.73 bel=5.2236
+it=30 steps=3932160 min=1.36 succ=0.185 time=9.45 bel=4.953
+it=40 steps=5242880 min=1.83 succ=0.624 time=7.21 bel=4.7916
+it=50 steps=6553600 min=2.49 succ=0.541 time=7.34 bel=4.6295
+it=60 steps=7864320 min=3.23 succ=0.56 time=7.26 bel=4.5044
+it=70 steps=9175040 min=3.96 succ=0.583 time=7.11 bel=4.413
+it=80 steps=10485760 min=4.67 succ=0.536 time=7.4 bel=4.3128
+it=90 steps=11796480 min=5.37 succ=0.57 time=7.22 bel=4.369
+it=100 steps=13107200 min=6.12 succ=0.565 time=7.2 bel=4.252
+it=110 steps=14417920 min=6.81 succ=0.614 time=6.93 bel=4.2856
+it=120 steps=15728640 min=7.54 succ=0.555 time=7.22 bel=4.2958
+it=130 steps=17039360 min=8.24 succ=0.575 time=7.06 bel=4.2533
+it=140 steps=18350080 min=8.98 succ=0.562 time=7.13 bel=4.2571
+it=150 steps=19660800 min=9.69 succ=0.566 time=7.19 bel=4.2264
+eval sweep (no AI) ±4 mm: {"n": 4096, "success": 0.6619, "time_median": 5.7, "time_p90": 9.2, "peak_median": 65.13, "peak_p95": 103.72, "bad": 0.0}
+eval sweep (no AI) ±8 mm: {"n": 4096, "success": 0.5256, "time_median": 6.95, "time_p90": 9.2, "peak_median": 64.62, "peak_p95": 101.93, "bad": 0.0}
+eval sweep (no AI) ±12 mm: {"n": 4096, "success": 0.4976, "time_median": 6.4, "time_p90": 8.95, "peak_median": 64.85, "peak_p95": 102.21, "bad": 0.0}
+eval sweep + belief ±4 mm: {"n": 4096, "success": 0.6531, "time_median": 4.8, "time_p90": 7.6, "peak_median": 64.93, "peak_p95": 101.72, "bad": 0.0}
+eval sweep + belief ±8 mm: {"n": 4096, "success": 0.6775, "time_median": 5.35, "time_p90": 8.3, "peak_median": 65.62, "peak_p95": 102.42, "bad": 0.0}
+eval sweep + belief ±12 mm: {"n": 4096, "success": 0.5857, "time_median": 4.9, "time_p90": 8.2, "peak_median": 65.2, "peak_p95": 101.35, "bad": 0.0}

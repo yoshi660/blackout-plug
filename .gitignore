@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+runs/*
+!runs/main/
+!runs/belief/
+!runs/compare/
+!runs/no_curr/
+!runs/no_tilt/
+!runs/no_belief/
+!runs/tilt.json
